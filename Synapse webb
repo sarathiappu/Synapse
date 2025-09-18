@@ -1,0 +1,1093 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Synapse Gaming - EdgeGame Network</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background: #000;
+        }
+
+        /* Navigation */
+        nav {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            background: rgba(0, 0, 0, 0.95);
+            backdrop-filter: blur(10px);
+            z-index: 1000;
+            padding: 1rem 0;
+            transition: all 0.3s ease;
+        }
+
+        .nav-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0 2rem;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .logo-img {
+            width: 40px;
+            height: 40px;
+            background: linear-gradient(135deg, #00ff88, #00cc6a);
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            color: #000;
+            font-size: 1.2rem;
+        }
+
+        .logo-text {
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: #fff;
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 2rem;
+        }
+
+        .nav-links a {
+            color: #fff;
+            text-decoration: none;
+            transition: color 0.3s ease;
+            cursor: pointer;
+        }
+
+        .nav-links a:hover {
+            color: #00ff88;
+        }
+
+        /* Hero Section */
+        .hero {
+            height: 100vh;
+            background: linear-gradient(135deg, #001122 0%, #003344 50%, #006644 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><defs><pattern id="grid" width="10" height="10" patternUnits="userSpaceOnUse"><path d="M 10 0 L 0 0 0 10" fill="none" stroke="rgba(0,255,136,0.1)" stroke-width="0.5"/></pattern></defs><rect width="100" height="100" fill="url(%23grid)"/></svg>');
+            animation: float 20s ease-in-out infinite;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0px) rotate(0deg); }
+            50% { transform: translateY(-20px) rotate(1deg); }
+        }
+
+        .hero-content {
+            max-width: 800px;
+            z-index: 2;
+            position: relative;
+        }
+
+        .hero h1 {
+            font-size: 4rem;
+            color: #fff;
+            margin-bottom: 1rem;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.5);
+            animation: slideUp 1s ease-out;
+        }
+
+        .hero p {
+            font-size: 1.5rem;
+            color: #ccc;
+            margin-bottom: 2rem;
+            animation: slideUp 1s ease-out 0.3s both;
+        }
+
+        @keyframes slideUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .cta-buttons {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+            flex-wrap: wrap;
+            animation: slideUp 1s ease-out 0.6s both;
+        }
+
+        .btn {
+            padding: 1rem 2rem;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 1.1rem;
+            font-weight: bold;
+            transition: all 0.3s ease;
+            text-decoration: none;
+            display: inline-block;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, #00ff88, #00cc6a);
+            color: #000;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 25px rgba(0, 255, 136, 0.3);
+        }
+
+        .btn-secondary {
+            background: transparent;
+            color: #fff;
+            border: 2px solid #00ff88;
+        }
+
+        .btn-secondary:hover {
+            background: #00ff88;
+            color: #000;
+        }
+
+        /* Sections */
+        .section {
+            padding: 5rem 2rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .section h2 {
+            font-size: 3rem;
+            text-align: center;
+            margin-bottom: 3rem;
+            color: #fff;
+        }
+
+        /* Features Section */
+        .features {
+            background: #111;
+        }
+
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+
+        .feature-card {
+            background: linear-gradient(135deg, #1a1a1a, #2a2a2a);
+            padding: 2rem;
+            border-radius: 15px;
+            text-align: center;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            border: 1px solid rgba(0, 255, 136, 0.2);
+        }
+
+        .feature-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 40px rgba(0, 255, 136, 0.2);
+        }
+
+        .feature-icon {
+            width: 60px;
+            height: 60px;
+            background: linear-gradient(135deg, #00ff88, #00cc6a);
+            border-radius: 50%;
+            margin: 0 auto 1rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+        }
+
+        .feature-card h3 {
+            color: #00ff88;
+            margin-bottom: 1rem;
+            font-size: 1.3rem;
+        }
+
+        .feature-card p {
+            color: #ccc;
+            line-height: 1.6;
+        }
+
+        /* Coverage Section */
+        .coverage {
+            background: #000;
+        }
+
+        .coverage-content {
+            text-align: center;
+        }
+
+        .coverage-map {
+            background: linear-gradient(135deg, #1a1a1a, #2a2a2a);
+            border-radius: 15px;
+            padding: 3rem;
+            margin: 2rem 0;
+            border: 1px solid rgba(0, 255, 136, 0.2);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .map-placeholder {
+            height: 300px;
+            background: linear-gradient(45deg, #003344, #006644);
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #fff;
+            font-size: 1.2rem;
+            position: relative;
+        }
+
+        .coverage-stats {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+
+        .stat-card {
+            text-align: center;
+            padding: 2rem;
+            background: linear-gradient(135deg, #1a1a1a, #2a2a2a);
+            border-radius: 15px;
+            border: 1px solid rgba(0, 255, 136, 0.2);
+        }
+
+        .stat-number {
+            font-size: 3rem;
+            font-weight: bold;
+            color: #00ff88;
+            display: block;
+        }
+
+        .stat-label {
+            color: #ccc;
+            font-size: 1.1rem;
+        }
+
+        /* Gaming Library */
+        .gaming-library {
+            background: #111;
+        }
+
+        .game-categories {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+        }
+
+        .category-card {
+            background: linear-gradient(135deg, #1a1a1a, #2a2a2a);
+            border-radius: 15px;
+            padding: 2rem;
+            text-align: center;
+            border: 1px solid rgba(0, 255, 136, 0.2);
+            transition: transform 0.3s ease;
+        }
+
+        .category-card:hover {
+            transform: scale(1.05);
+        }
+
+        .category-card h3 {
+            color: #00ff88;
+            margin-bottom: 1rem;
+        }
+
+        .category-card p {
+            color: #ccc;
+        }
+
+        /* Pricing */
+        .pricing {
+            background: #000;
+        }
+
+        .pricing-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+
+        .pricing-card {
+            background: linear-gradient(135deg, #1a1a1a, #2a2a2a);
+            border-radius: 15px;
+            padding: 2rem;
+            text-align: center;
+            border: 1px solid rgba(0, 255, 136, 0.2);
+            transition: transform 0.3s ease;
+            position: relative;
+        }
+
+        .pricing-card.featured {
+            border-color: #00ff88;
+            transform: scale(1.05);
+        }
+
+        .pricing-card.featured::before {
+            content: 'POPULAR';
+            position: absolute;
+            top: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: #00ff88;
+            color: #000;
+            padding: 0.5rem 1rem;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: bold;
+        }
+
+        .price {
+            font-size: 3rem;
+            color: #00ff88;
+            font-weight: bold;
+        }
+
+        .price-period {
+            color: #ccc;
+            font-size: 1rem;
+        }
+
+        .plan-features {
+            list-style: none;
+            margin: 2rem 0;
+        }
+
+        .plan-features li {
+            color: #ccc;
+            margin: 0.5rem 0;
+            padding-left: 1.5rem;
+            position: relative;
+        }
+
+        .plan-features li::before {
+            content: '✓';
+            position: absolute;
+            left: 0;
+            color: #00ff88;
+            font-weight: bold;
+        }
+
+        /* Contact */
+        .contact {
+            background: #111;
+        }
+
+        .contact-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 3rem;
+        }
+
+        .contact-form {
+            background: linear-gradient(135deg, #1a1a1a, #2a2a2a);
+            padding: 2rem;
+            border-radius: 15px;
+            border: 1px solid rgba(0, 255, 136, 0.2);
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .form-group label {
+            display: block;
+            color: #00ff88;
+            margin-bottom: 0.5rem;
+            font-weight: bold;
+        }
+
+        .form-group input,
+        .form-group textarea,
+        .form-group select {
+            width: 100%;
+            padding: 1rem;
+            border: 1px solid #333;
+            border-radius: 8px;
+            background: #222;
+            color: #fff;
+            font-size: 1rem;
+        }
+
+        .form-group input:focus,
+        .form-group textarea:focus,
+        .form-group select:focus {
+            outline: none;
+            border-color: #00ff88;
+        }
+
+        .contact-info {
+            color: #ccc;
+        }
+
+        .contact-info h3 {
+            color: #00ff88;
+            margin-bottom: 1rem;
+        }
+
+        /* Footer */
+        footer {
+            background: #000;
+            padding: 3rem 2rem 1rem;
+            text-align: center;
+            color: #666;
+        }
+
+        .footer-content {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .footer-links {
+            display: flex;
+            justify-content: center;
+            gap: 2rem;
+            margin-bottom: 2rem;
+            flex-wrap: wrap;
+        }
+
+        .footer-links a {
+            color: #ccc;
+            text-decoration: none;
+            transition: color 0.3s ease;
+        }
+
+        .footer-links a:hover {
+            color: #00ff88;
+        }
+
+        /* Mobile Responsive */
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+            }
+
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+
+            .hero p {
+                font-size: 1.2rem;
+            }
+
+            .cta-buttons {
+                flex-direction: column;
+                align-items: center;
+            }
+
+            .section h2 {
+                font-size: 2rem;
+            }
+
+            .pricing-card.featured {
+                transform: none;
+            }
+        }
+
+        /* Animations */
+        .fade-in {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.6s ease;
+        }
+
+        .fade-in.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Interactive Elements */
+        .interactive-demo {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.95);
+            z-index: 10000;
+            display: none;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .demo-content {
+            background: #1a1a1a;
+            padding: 3rem;
+            border-radius: 15px;
+            max-width: 600px;
+            width: 90%;
+            text-align: center;
+            border: 1px solid #00ff88;
+        }
+
+        .close-demo {
+            position: absolute;
+            top: 1rem;
+            right: 1rem;
+            background: none;
+            border: none;
+            color: #00ff88;
+            font-size: 2rem;
+            cursor: pointer;
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav>
+        <div class="nav-container">
+            <div class="logo">
+                <div class="logo-img">S</div>
+                <span class="logo-text">Synapse Gaming</span>
+            </div>
+            <ul class="nav-links">
+                <li><a href="#home">Home</a></li>
+                <li><a href="#features">Features</a></li>
+                <li><a href="#coverage">Coverage</a></li>
+                <li><a href="#games">Games</a></li>
+                <li><a href="#pricing">Pricing</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="home" class="hero">
+        <div class="hero-content">
+            <h1>EdgeGame Network</h1>
+            <p>Ultra-low latency cloud gaming for underserved regions. Play anywhere, anytime with our localized edge servers.</p>
+            <div class="cta-buttons">
+                <button class="btn btn-primary" onclick="startDemo()">Start Gaming Now</button>
+                <a href="#features" class="btn btn-secondary">Learn More</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section id="features" class="section features">
+        <h2>Why Choose Synapse Gaming?</h2>
+        <div class="features-grid">
+            <div class="feature-card fade-in">
+                <div class="feature-icon">⚡</div>
+                <h3>Ultra-Low Latency</h3>
+                <p>Our edge servers are strategically placed in underserved regions, reducing latency to under 20ms for the smoothest gaming experience.</p>
+            </div>
+            <div class="feature-card fade-in">
+                <div class="feature-icon">🌐</div>
+                <h3>Local Infrastructure</h3>
+                <p>Partner with local ISPs and data centers to bring cloud gaming closer to you, ensuring reliable connections and better performance.</p>
+            </div>
+            <div class="feature-card fade-in">
+                <div class="feature-icon">🎮</div>
+                <h3>Extensive Game Library</h3>
+                <p>Access thousands of games from indie titles to AAA blockbusters, all streaming instantly without downloads or installations.</p>
+            </div>
+            <div class="feature-card fade-in">
+                <div class="feature-icon">💰</div>
+                <h3>Affordable Pricing</h3>
+                <p>Competitive pricing tailored for local markets, making premium gaming accessible to everyone in your region.</p>
+            </div>
+            <div class="feature-card fade-in">
+                <div class="feature-icon">📱</div>
+                <h3>Cross-Platform</h3>
+                <p>Play on any device - phone, tablet, laptop, or smart TV. Your games follow you wherever you go.</p>
+            </div>
+            <div class="feature-card fade-in">
+                <div class="feature-icon">🛡️</div>
+                <h3>Secure & Reliable</h3>
+                <p>Enterprise-grade security with 99.9% uptime guarantee. Your gaming sessions and data are always protected.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Coverage Section -->
+    <section id="coverage" class="section coverage">
+        <h2>Regional Coverage</h2>
+        <div class="coverage-content">
+            <div class="coverage-map">
+                <div class="map-placeholder">
+                    🗺️ Interactive Coverage Map<br>
+                    <small>Expanding to new regions monthly</small>
+                </div>
+            </div>
+            <div class="coverage-stats">
+                <div class="stat-card fade-in">
+                    <span class="stat-number">50+</span>
+                    <span class="stat-label">Cities Covered</span>
+                </div>
+                <div class="stat-card fade-in">
+                    <span class="stat-number">15ms</span>
+                    <span class="stat-label">Average Latency</span>
+                </div>
+                <div class="stat-card fade-in">
+                    <span class="stat-number">99.9%</span>
+                    <span class="stat-label">Uptime Guarantee</span>
+                </div>
+                <div class="stat-card fade-in">
+                    <span class="stat-number">100k+</span>
+                    <span class="stat-label">Happy Gamers</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Gaming Library -->
+    <section id="games" class="section gaming-library">
+        <h2>Game Library</h2>
+        <div class="game-categories">
+            <div class="category-card fade-in">
+                <h3>🎯 Action & Adventure</h3>
+                <p>Epic adventures, intense action sequences, and thrilling gameplay that keeps you on the edge of your seat.</p>
+            </div>
+            <div class="category-card fade-in">
+                <h3>🏎️ Racing & Sports</h3>
+                <p>High-speed racing games and realistic sports simulations for competitive and casual players alike.</p>
+            </div>
+            <div class="category-card fade-in">
+                <h3>🧩 Strategy & Puzzle</h3>
+                <p>Mind-bending puzzles and complex strategy games that challenge your intellect and planning skills.</p>
+            </div>
+            <div class="category-card fade-in">
+                <h3>👥 Multiplayer</h3>
+                <p>Connect with friends and players worldwide in our growing collection of multiplayer experiences.</p>
+            </div>
+            <div class="category-card fade-in">
+                <h3>🏰 RPG & Fantasy</h3>
+                <p>Immersive role-playing games with rich storylines, character development, and fantasy worlds.</p>
+            </div>
+            <div class="category-card fade-in">
+                <h3>👨‍👩‍👧‍👦 Family Friendly</h3>
+                <p>Safe, fun games suitable for all ages, perfect for family gaming sessions and younger players.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Pricing Section -->
+    <section id="pricing" class="section pricing">
+        <h2>Choose Your Plan</h2>
+        <div class="pricing-grid">
+            <div class="pricing-card fade-in">
+                <h3>Basic</h3>
+                <div class="price">$9.99<span class="price-period">/month</span></div>
+                <ul class="plan-features">
+                    <li>10 hours of gaming per month</li>
+                    <li>HD quality streaming</li>
+                    <li>Basic game library access</li>
+                    <li>Single device streaming</li>
+                    <li>Email support</li>
+                </ul>
+                <button class="btn btn-secondary">Get Started</button>
+            </div>
+            <div class="pricing-card featured fade-in">
+                <h3>Pro</h3>
+                <div class="price">$19.99<span class="price-period">/month</span></div>
+                <ul class="plan-features">
+                    <li>Unlimited gaming hours</li>
+                    <li>4K quality streaming</li>
+                    <li>Full game library access</li>
+                    <li>Multi-device streaming</li>
+                    <li>Priority server access</li>
+                    <li>24/7 chat support</li>
+                </ul>
+                <button class="btn btn-primary">Most Popular</button>
+            </div>
+            <div class="pricing-card fade-in">
+                <h3>Enterprise</h3>
+                <div class="price">Custom</div>
+                <ul class="plan-features">
+                    <li>Dedicated server resources</li>
+                    <li>White-label solutions</li>
+                    <li>Custom integrations</li>
+                    <li>SLA guarantees</li>
+                    <li>Dedicated account manager</li>
+                    <li>Regional deployment options</li>
+                </ul>
+                <button class="btn btn-secondary">Contact Sales</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="section contact">
+        <h2>Get In Touch</h2>
+        <div class="contact-content">
+            <div class="contact-form fade-in">
+                <h3>Start Your Gaming Journey</h3>
+                <form id="contactForm">
+                    <div class="form-group">
+                        <label for="name">Full Name</label>
+                        <input type="text" id="name" name="name" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="email">Email Address</label>
+                        <input type="email" id="email" name="email" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="region">Your Region</label>
+                        <select id="region" name="region" required>
+                            <option value="">Select your region</option>
+                            <option value="north-america">North America</option>
+                            <option value="south-america">South America</option>
+                            <option value="europe">Europe</option>
+                            <option value="asia">Asia</option>
+                            <option value="africa">Africa</option>
+                            <option value="oceania">Oceania</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="interest">I'm interested in</label>
+                        <select id="interest" name="interest" required>
+                            <option value="">Select option</option>
+                            <option value="personal">Personal Gaming Account</option>
+                            <option value="business">Business Partnership</option>
+                            <option value="isp">ISP Integration</option>
+                            <option value="enterprise">Enterprise Solution</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="message">Message</label>
+                        <textarea id="message" name="message" rows="4" placeholder="Tell us about your gaming needs or partnership interests..."></textarea>
+                    </div>
+                    <button type="submit" class="btn btn-primary">Send Message</button>
+                </form>
+            </div>
+            <div class="contact-info fade-in">
+                <h3>Contact Information</h3>
+                <p><strong>Email:</strong> hello@synapsegaming.com</p>
+                <p><strong>Phone:</strong> +1 (555) 123-GAME</p>
+                <p><strong>Business Hours:</strong> 24/7 Support Available</p>
+                
+                <h3>Partnership Opportunities</h3>
+                <p><strong>ISP Partners:</strong> partnerships@synapsegaming.com</p>
+                <p><strong>Data Center Partners:</strong> infrastructure@synapsegaming.com</p>
+                <p><strong>Government Relations:</strong> government@synapsegaming.com</p>
+                
+                <h3>Technical Support</h3>
+                <p><strong>Gaming Support:</strong> support@synapsegaming.com</p>
+                <p><strong>Technical Issues:</strong> tech@synapsegaming.com</p>
+                <p><strong>Network Status:</strong> status.synapsegaming.com</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-content">
+            <div class="footer-links">
+                <a href="#privacy">Privacy Policy</a>
+                <a href="#terms">Terms of Service</a>
+                <a href="#support">Support</a>
+                <a href="#careers">Careers</a>
+                <a href="#press">Press</a>
+                <a href="#investors">Investors</a>
+            </div>
+            <p>&copy; 2025 Synapse Gaming - EdgeGame Network. All rights reserved.</p>
+            <p>Bringing cloud gaming to underserved regions worldwide.</p>
+        </div>
+    </footer>
+
+    <!-- Interactive Demo Modal -->
+    <div class="interactive-demo" id="demoModal">
+        <div class="demo-content">
+            <button class="close-demo" onclick="closeDemo()">&times;</button>
+            <h2 style="color: #00ff88; margin-bottom: 1rem;">🎮 Demo Gaming Session</h2>
+            <p style="color: #ccc; margin-bottom: 2rem;">Experience ultra-low latency cloud gaming right in your browser!</p>
+            <div style="background: #000; padding: 2rem; border-radius: 10px; margin: 1rem 0;">
+                <p style="color: #00ff88;">🟢 Connected to nearest edge server</p>
+                <p style="color: #ccc;">📍 Latency: <span style="color: #00ff88;">12ms</span></p>
+                <p style="color: #ccc;">🎯 Quality: <span style="color: #00ff88;">4K Ultra</span></p>
+                <p style="color: #ccc;">⚡ Status: <span style="color: #00ff88;">Ready to Play</span></p>
+            </div>
+            <button class="btn btn-primary" onclick="alert('Demo game launching! In a real implementation, this would start a game stream.')">Launch Demo Game</button>
+        </div>
+    </div>
+
+    <script>
+        // Smooth scrolling for navigation links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+
+        // Fade in animation on scroll
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.fade-in').forEach(el => {
+            observer.observe(el);
+        });
+
+        // Demo modal functions
+        function startDemo() {
+            document.getElementById('demoModal').style.display = 'flex';
+        }
+
+        function closeDemo() {
+            document.getElementById('demoModal').style.display = 'none';
+        }
+
+        // Close modal when clicking outside
+        document.getElementById('demoModal').addEventListener('click', function(e) {
+            if (e.target === this) {
+                closeDemo();
+            }
+        });
+
+        // Contact form submission
+        document.getElementById('contactForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            // Get form data
+            const formData = new FormData(this);
+            const data = Object.fromEntries(formData);
+            
+            // Simulate form submission
+            const submitBtn = this.querySelector('button[type="submit"]');
+            const originalText = submitBtn.textContent;
+            
+            submitBtn.textContent = 'Sending...';
+            submitBtn.disabled = true;
+            
+            setTimeout(() => {
+                alert(`Thank you ${data.name}! We'll contact you soon about ${data.interest} opportunities in ${data.region}.`);
+                this.reset();
+                submitBtn.textContent = originalText;
+                submitBtn.disabled = false;
+            }, 2000);
+        });
+
+        // Interactive navigation highlighting
+        window.addEventListener('scroll', () => {
+            const sections = document.querySelectorAll('section');
+            const navLinks = document.querySelectorAll('.nav-links a');
+            
+            let current = '';
+            sections.forEach(section => {
+                const sectionTop = section.offsetTop;
+                const sectionHeight = section.clientHeight;
+                if (scrollY >= (sectionTop - 200)) {
+                    current = section.getAttribute('id');
+                }
+            });
+            
+            navLinks.forEach(link => {
+                link.classList.remove('active');
+                if (link.getAttribute('href') === `#${current}`) {
+                    link.classList.add('active');
+                }
+            });
+        });
+
+        // Dynamic stats counter animation
+        function animateCounter(element, target) {
+            let count = 0;
+            const increment = target / 100;
+            const timer = setInterval(() => {
+                count += increment;
+                if (count >= target) {
+                    count = target;
+                    clearInterval(timer);
+                }
+                
+                if (target.toString().includes('.')) {
+                    element.textContent = count.toFixed(1) + (element.textContent.includes('%') ? '%' : '');
+                } else if (target >= 1000) {
+                    element.textContent = Math.floor(count / 1000) + 'k+';
+                } else {
+                    element.textContent = Math.floor(count) + (element.textContent.includes('ms') ? 'ms' : '');
+                }
+            }, 20);
+        }
+
+        // Trigger counter animation when stats section is visible
+        const statsObserver = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    const statNumbers = entry.target.querySelectorAll('.stat-number');
+                    statNumbers.forEach(stat => {
+                        const text = stat.textContent;
+                        let target = 0;
+                        
+                        if (text.includes('50+')) target = 50;
+                        else if (text.includes('15ms')) target = 15;
+                        else if (text.includes('99.9%')) target = 99.9;
+                        else if (text.includes('100k+')) target = 100000;
+                        
+                        if (target > 0) {
+                            stat.textContent = '0';
+                            animateCounter(stat, target);
+                        }
+                    });
+                    statsObserver.unobserve(entry.target);
+                }
+            });
+        });
+
+        const coverageSection = document.querySelector('.coverage-stats');
+        if (coverageSection) {
+            statsObserver.observe(coverageSection);
+        }
+
+        // Interactive feature cards
+        document.querySelectorAll('.feature-card').forEach(card => {
+            card.addEventListener('mouseenter', function() {
+                this.style.transform = 'translateY(-10px) scale(1.02)';
+            });
+            
+            card.addEventListener('mouseleave', function() {
+                this.style.transform = 'translateY(-10px)';
+            });
+        });
+
+        // Pricing card interactions
+        document.querySelectorAll('.pricing-card button').forEach(button => {
+            button.addEventListener('click', function() {
+                const card = this.closest('.pricing-card');
+                const planName = card.querySelector('h3').textContent;
+                
+                if (this.textContent === 'Contact Sales') {
+                    document.getElementById('interest').value = 'enterprise';
+                    document.getElementById('contact').scrollIntoView({ behavior: 'smooth' });
+                } else {
+                    alert(`Starting ${planName} plan signup process! In a real implementation, this would redirect to payment processing.`);
+                }
+            });
+        });
+
+        // Interactive map placeholder
+        document.querySelector('.map-placeholder').addEventListener('click', function() {
+            this.innerHTML = `
+                <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; width: 100%;">
+                    <div style="background: rgba(0,255,136,0.2); padding: 1rem; border-radius: 8px; text-align: center;">
+                        <div style="color: #00ff88; font-weight: bold;">North America</div>
+                        <div style="font-size: 0.9rem;">15 Cities</div>
+                    </div>
+                    <div style="background: rgba(0,255,136,0.2); padding: 1rem; border-radius: 8px; text-align: center;">
+                        <div style="color: #00ff88; font-weight: bold;">Europe</div>
+                        <div style="font-size: 0.9rem;">20 Cities</div>
+                    </div>
+                    <div style="background: rgba(0,255,136,0.2); padding: 1rem; border-radius: 8px; text-align: center;">
+                        <div style="color: #00ff88; font-weight: bold;">Asia</div>
+                        <div style="font-size: 0.9rem;">15 Cities</div>
+                    </div>
+                </div>
+                <div style="margin-top: 1rem; font-size: 0.9rem;">Click on a region for detailed coverage</div>
+            `;
+        });
+
+        // Game category interactions
+        document.querySelectorAll('.category-card').forEach(card => {
+            card.addEventListener('click', function() {
+                const category = this.querySelector('h3').textContent;
+                alert(`Exploring ${category} games! In a real implementation, this would show the game library for this category.`);
+            });
+        });
+
+        // Add some dynamic effects
+        setInterval(() => {
+            const stars = document.querySelectorAll('.hero::before');
+            // Add twinkling effect to background
+        }, 3000);
+
+        // Mobile menu toggle (for future mobile optimization)
+        function toggleMobileMenu() {
+            const navLinks = document.querySelector('.nav-links');
+            navLinks.classList.toggle('mobile-open');
+        }
+
+        // Add active state styling for navigation
+        const style = document.createElement('style');
+        style.textContent = `
+            .nav-links a.active {
+                color: #00ff88 !important;
+                text-shadow: 0 0 10px rgba(0, 255, 136, 0.5);
+            }
+            
+            .mobile-open {
+                display: flex !important;
+                flex-direction: column;
+                position: absolute;
+                top: 100%;
+                left: 0;
+                right: 0;
+                background: rgba(0, 0, 0, 0.95);
+                padding: 2rem;
+                backdrop-filter: blur(10px);
+            }
+            
+            @media (max-width: 768px) {
+                .nav-container::after {
+                    content: '☰';
+                    color: #00ff88;
+                    font-size: 1.5rem;
+                    cursor: pointer;
+                }
+                
+                .nav-container::after:hover {
+                    color: #fff;
+                }
+            }
+        `;
+        document.head.appendChild(style);
+
+        console.log('🎮 Synapse Gaming - EdgeGame Network loaded successfully!');
+        console.log('🌟 Ready to revolutionize cloud gaming in underserved regions!');
+    </script>
+</body>
+</html>
